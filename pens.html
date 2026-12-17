@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pen Shopping List</title><style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e2e0db;--good:#2a8a4a;--close:#b7791f;--pick:#3b6fd6;--done:#eceae5}
+@media (prefers-color-scheme:dark){:root{--bg:#17171a;--card:#222226;--ink:#eee;--mute:#9a9aa0;--line:#34343a;--good:#5cc27e;--close:#e0a84a;--pick:#7ea6f0;--done:#2a2a2f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:26px 0 6px}
+p.note{color:var(--mute);max-width:80ch;margin:4px 0 12px}small{display:block;color:var(--mute);font-size:11px;font-weight:400}
+.sw{display:inline-block;width:26px;height:26px;border-radius:6px;border:1px solid #8886;vertical-align:middle}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:16px;cursor:pointer}
+#left{font-weight:600}
+.item{display:grid;grid-template-columns:22px 30px 1fr 54px 82px 80px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:6px;cursor:pointer}
+.item:has(input:checked){background:var(--done);opacity:.6}.item:has(input:checked) .nm b{text-decoration:line-through}
+.item input{width:18px;height:18px}.nm{min-width:0}.qty,.use{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.tag{font-size:11px;border:1px solid currentColor;border-radius:9px;padding:0 7px;justify-self:start;white-space:nowrap}
+.tag.good{color:var(--good)}.tag.close{color:var(--close)}.tag.pick{color:var(--pick)}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mute);font-weight:600}td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.arrow{color:var(--mute)}td.mute{color:var(--mute)}
+@media (max-width:640px){.item{grid-template-columns:22px 26px 1fr 44px}.use,.item>.tag,.item>span:last-child{display:none}}
+.sitenav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}.sitenav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:5px 12px}.sitenav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.sitenav b{margin-right:6px}
+</style></head><body><nav class="sitenav"><b>PokeLid Browser</b><a href="index.html">← Coasters</a><a href="pens.html" class="on">Pens to buy</a><a href="pen_usage.html">Pen usage</a></nav><main>
+<h1>Pen shopping list</h1>
+<p class="note">GuangNa GN.8101-168 Acrylic Brush Marker, 168 colors: the pens your 180 coasters need, sorted by pen number so they are easy to find in the shop.
+Position is the row and column on the seller's color chart. <b>Spare</b>: the pens that paint the most (≥ 4 coasters' worth) get a second one.
+<b>Test first</b>: a near but not exact match, so try it on a scrap before painting. White, gray and black are printed on the coaster, so they need no pen.</p>
+<h2>Buy 33 pens (41 with spares)</h2>
+<div class="bar"><span id="left"></span><button id="copy">Copy list</button><button id="reset">Untick all</button></div>
+<div id="buy"><label class="item"><input type="checkbox" data-no="603">
+  <i class="sw" style="background:#fff001"></i>
+  <span class="nm"><b>603</b> Yellow<small>row 1 col 1 · paints M17</small></span>
+  <span class="qty">1×</span>
+  <span class="use">2.0<small>40 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="605">
+  <i class="sw" style="background:#e44327"></i>
+  <span class="nm"><b>605</b> Red<small>row 1 col 4 · paints M34</small></span>
+  <span class="qty">1×</span>
+  <span class="use">0.8<small>25 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="606">
+  <i class="sw" style="background:#d669aa"></i>
+  <span class="nm"><b>606</b> Rose red<small>row 1 col 3 · paints M16</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.5<small>21 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="608">
+  <i class="sw" style="background:#004a9f"></i>
+  <span class="nm"><b>608</b> Royal blue<small>row 2 col 2 · paints M10</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">4.7<small>51 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="616">
+  <i class="sw" style="background:#0082b4"></i>
+  <span class="nm"><b>616</b> Dazzle blue<small>row 2 col 9 · paints M24</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.6<small>29 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="620">
+  <i class="sw" style="background:#7e493b"></i>
+  <span class="nm"><b>620</b> Coffee<small>row 2 col 4 · paints M32/M35</small></span>
+  <span class="qty">1×</span>
+  <span class="use">3.0<small>53 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="625">
+  <i class="sw" style="background:#f9c9bb"></i>
+  <span class="nm"><b>625</b> Cinnamon<small>row 5 col 3 · paints M26</small></span>
+  <span class="qty">1×</span>
+  <span class="use">0.8<small>15 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="628">
+  <i class="sw" style="background:#96e1fe"></i>
+  <span class="nm"><b>628</b> Milk blue<small>row 4 col 3 · paints M13</small></span>
+  <span class="qty">1×</span>
+  <span class="use">2.5<small>39 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="630">
+  <i class="sw" style="background:#e4b3b6"></i>
+  <span class="nm"><b>630</b> Bean paste pink<small>row 5 col 4 · paints M20</small></span>
+  <span class="qty">1×</span>
+  <span class="use">0.5<small>8 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="645">
+  <i class="sw" style="background:#eed7a1"></i>
+  <span class="nm"><b>645</b> Medieval yellow<small>row 5 col 7 · paints M02</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">5.2<small>89 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="656">
+  <i class="sw" style="background:#ffe382"></i>
+  <span class="nm"><b>656</b> Earthy yellow<small>row 3 col 2 · paints M05</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">4.8<small>72 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="665">
+  <i class="sw" style="background:#78ad37"></i>
+  <span class="nm"><b>665</b> Leaf green<small>row 4 col 10 · paints M06</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">8.2<small>85 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="671">
+  <i class="sw" style="background:#c2305d"></i>
+  <span class="nm"><b>671</b> Wine red<small>row 4 col 11 · paints M25</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.7<small>37 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="672">
+  <i class="sw" style="background:#9a3732"></i>
+  <span class="nm"><b>672</b> Brownish red<small>row 4 col 9 · paints M27</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.7<small>38 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="679">
+  <i class="sw" style="background:#614e4a"></i>
+  <span class="nm"><b>679</b> Grayish red<small>row 1 col 15 · paints M31</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.9<small>30 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="681">
+  <i class="sw" style="background:#93bfd8"></i>
+  <span class="nm"><b>681</b> Group cyan<small>row 3 col 11 · paints M03</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">5.8<small>77 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="684">
+  <i class="sw" style="background:#fac659"></i>
+  <span class="nm"><b>684</b> Apricot yellow<small>row 3 col 8 · paints M15</small></span>
+  <span class="qty">1×</span>
+  <span class="use">2.2<small>32 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="704">
+  <i class="sw" style="background:#f5b2ac"></i>
+  <span class="nm"><b>704</b> Red lips<small>row 3 col 15 · paints M04</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">6.7<small>80 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="717">
+  <i class="sw" style="background:#e0b17b"></i>
+  <span class="nm"><b>717</b> Shallow camel<small>row 4 col 19 · paints M28</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.2<small>23 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="731">
+  <i class="sw" style="background:#b99d75"></i>
+  <span class="nm"><b>731</b> Sand dust<small>row 1 col 16 · paints M11</small></span>
+  <span class="qty">1×</span>
+  <span class="use">2.3<small>41 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="772">
+  <i class="sw" style="background:#d2849a"></i>
+  <span class="nm"><b>772</b> Camellia<small>row 7 col 4 · paints M22</small></span>
+  <span class="qty">1×</span>
+  <span class="use">2.8<small>60 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="773">
+  <i class="sw" style="background:#af92b1"></i>
+  <span class="nm"><b>773</b> Vintage purple<small>row 5 col 21 · paints M09</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">4.2<small>63 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="780">
+  <i class="sw" style="background:#94383b"></i>
+  <span class="nm"><b>780</b> Brownish red<small>row 8 col 15 · paints M33</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.4<small>41 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="781">
+  <i class="sw" style="background:#b41d22"></i>
+  <span class="nm"><b>781</b> Deep red<small>row 8 col 2 · paints M36</small></span>
+  <span class="qty">1×</span>
+  <span class="use">0.7<small>29 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="782">
+  <i class="sw" style="background:#eb5749"></i>
+  <span class="nm"><b>782</b> Vivid red<small>row 7 col 11 · paints M12</small></span>
+  <span class="qty">1×</span>
+  <span class="use">2.5<small>31 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="783">
+  <i class="sw" style="background:#ed714f"></i>
+  <span class="nm"><b>783</b> Orange red<small>row 7 col 5 · paints M18</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.8<small>25 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="785">
+  <i class="sw" style="background:#d05e1f"></i>
+  <span class="nm"><b>785</b> Vermilion<small>row 8 col 20 · paints M29</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.1<small>19 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="786">
+  <i class="sw" style="background:#f49e15"></i>
+  <span class="nm"><b>786</b> Yellow orange<small>row 8 col 3 · paints M19</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.7<small>18 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="790">
+  <i class="sw" style="background:#727946"></i>
+  <span class="nm"><b>790</b> Olive green<small>row 7 col 20 · paints M21</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.5<small>17 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="792">
+  <i class="sw" style="background:#4a7f6b"></i>
+  <span class="nm"><b>792</b> Old green<small>row 8 col 18 · paints M14</small></span>
+  <span class="qty">1×</span>
+  <span class="use">3.9<small>40 coasters</small></span>
+  <span class="tag close">test first</span></label><label class="item"><input type="checkbox" data-no="795">
+  <i class="sw" style="background:#015c3b"></i>
+  <span class="nm"><b>795</b> Dark green<small>row 8 col 17 · paints M30</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.8<small>22 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="823">
+  <i class="sw" style="background:#1490c6"></i>
+  <span class="nm"><b>823</b> Lake blue<small>row 1 col 20 · paints M07</small></span>
+  <span class="qty">2×<small>spare</small></span>
+  <span class="use">4.7<small>61 coasters</small></span>
+  <span></span></label><label class="item"><input type="checkbox" data-no="824">
+  <i class="sw" style="background:#03498e"></i>
+  <span class="nm"><b>824</b> Midnight blue<small>row 4 col 17 · paints M23</small></span>
+  <span class="qty">1×</span>
+  <span class="use">1.4<small>25 coasters</small></span>
+  <span></span></label></div>
+<h2>Color mapping</h2>
+<p class="note">Every palette color and the pen that paints it. ΔE: smaller is closer. Usage: coasters · coasters' worth of area.</p>
+<div class="wrap"><table><thead><tr><th></th><th>Coaster color</th><th></th><th></th><th>Pen</th><th style="text-align:right">ΔE</th><th style="text-align:right">Usage</th></tr></thead>
+<tbody><tr><td><i class="sw" style="background:#f8edde"></i></td><td><b>M01</b><small>#f8edde</small></td><td class="arrow">→</td><td colspan="2" class="mute">Printed white — no pen needed</td><td class="num"></td><td class="num"></td></tr><tr><td><i class="sw" style="background:#efdeb6"></i></td><td><b>M02</b><small>#efdeb6</small></td><td class="arrow">→</td><td><i class="sw" style="background:#eed7a1"></i></td><td><b>645</b> Medieval yellow<small>row 5 col 7</small></td><td class="num">3.9 <span class="tag good">good</span></td><td class="num">89 · 5.2</td></tr><tr><td><i class="sw" style="background:#89bfe1"></i></td><td><b>M03</b><small>#89bfe1</small></td><td class="arrow">→</td><td><i class="sw" style="background:#93bfd8"></i></td><td><b>681</b> Group cyan<small>row 3 col 11</small></td><td class="num">2.7 <span class="tag good">good</span></td><td class="num">77 · 5.8</td></tr><tr><td><i class="sw" style="background:#eeaea6"></i></td><td><b>M04</b><small>#eeaea6</small></td><td class="arrow">→</td><td><i class="sw" style="background:#f5b2ac"></i></td><td><b>704</b> Red lips<small>row 3 col 15</small></td><td class="num">1.6 <span class="tag good">good</span></td><td class="num">80 · 6.7</td></tr><tr><td><i class="sw" style="background:#f6d862"></i></td><td><b>M05</b><small>#f6d862</small></td><td class="arrow">→</td><td><i class="sw" style="background:#ffe382"></i></td><td><b>656</b> Earthy yellow<small>row 3 col 2</small></td><td class="num">3.8 <span class="tag good">good</span></td><td class="num">72 · 4.8</td></tr><tr><td><i class="sw" style="background:#8dac5c"></i></td><td><b>M06</b><small>#8dac5c</small></td><td class="arrow">→</td><td><i class="sw" style="background:#78ad37"></i></td><td><b>665</b> Leaf green<small>row 4 col 10</small></td><td class="num">5.8 <span class="tag close">test first</span></td><td class="num">85 · 8.2</td></tr><tr><td><i class="sw" style="background:#3b87bf"></i></td><td><b>M07</b><small>#3b87bf</small></td><td class="arrow">→</td><td><i class="sw" style="background:#1490c6"></i></td><td><b>823</b> Lake blue<small>row 1 col 20</small></td><td class="num">4.9 <span class="tag good">good</span></td><td class="num">61 · 4.7</td></tr><tr><td><i class="sw" style="background:#a6acb8"></i></td><td><b>M08</b><small>#a6acb8</small></td><td class="arrow">→</td><td colspan="2" class="mute">Printed gray — no pen needed</td><td class="num"></td><td class="num"></td></tr><tr><td><i class="sw" style="background:#9987ac"></i></td><td><b>M09</b><small>#9987ac</small></td><td class="arrow">→</td><td><i class="sw" style="background:#af92b1"></i></td><td><b>773</b> Vintage purple<small>row 5 col 21</small></td><td class="num">5.9 <span class="tag close">test first</span></td><td class="num">63 · 4.2</td></tr><tr><td><i class="sw" style="background:#2c5ba4"></i></td><td><b>M10</b><small>#2c5ba4</small></td><td class="arrow">→</td><td><i class="sw" style="background:#004a9f"></i></td><td><b>608</b> Royal blue<small>row 2 col 2</small></td><td class="num">5.6 <span class="tag close">test first</span></td><td class="num">51 · 4.7</td></tr><tr><td><i class="sw" style="background:#ccb18b"></i></td><td><b>M11</b><small>#ccb18b</small></td><td class="arrow">→</td><td><i class="sw" style="background:#b99d75"></i></td><td><b>731</b> Sand dust<small>row 1 col 16</small></td><td class="num">5.7 <span class="tag close">test first</span></td><td class="num">41 · 2.3</td></tr><tr><td><i class="sw" style="background:#d55c42"></i></td><td><b>M12</b><small>#d55c42</small></td><td class="arrow">→</td><td><i class="sw" style="background:#eb5749"></i></td><td><b>782</b> Vivid red<small>row 7 col 11</small></td><td class="num">4.9 <span class="tag good">good</span></td><td class="num">31 · 2.5</td></tr><tr><td><i class="sw" style="background:#a8dcf7"></i></td><td><b>M13</b><small>#a8dcf7</small></td><td class="arrow">→</td><td><i class="sw" style="background:#96e1fe"></i></td><td><b>628</b> Milk blue<small>row 4 col 3</small></td><td class="num">3.7 <span class="tag good">good</span></td><td class="num">39 · 2.5</td></tr><tr><td><i class="sw" style="background:#4c7352"></i></td><td><b>M14</b><small>#4c7352</small></td><td class="arrow">→</td><td><i class="sw" style="background:#4a7f6b"></i></td><td><b>792</b> Old green<small>row 8 col 18</small></td><td class="num">7.1 <span class="tag close">test first</span></td><td class="num">40 · 3.9</td></tr><tr><td><i class="sw" style="background:#f9ba00"></i></td><td><b>M15</b><small>#f9ba00</small></td><td class="arrow">→</td><td><i class="sw" style="background:#fac659"></i></td><td><b>684</b> Apricot yellow<small>row 3 col 8</small></td><td class="num">5.6 <span class="tag close">test first</span></td><td class="num">32 · 2.2</td></tr><tr><td><i class="sw" style="background:#ca6291"></i></td><td><b>M16</b><small>#ca6291</small></td><td class="arrow">→</td><td><i class="sw" style="background:#d669aa"></i></td><td><b>606</b> Rose red<small>row 1 col 3</small></td><td class="num">5.4 <span class="tag close">test first</span></td><td class="num">21 · 1.5</td></tr><tr><td><i class="sw" style="background:#ffe33b"></i></td><td><b>M17</b><small>#ffe33b</small></td><td class="arrow">→</td><td><i class="sw" style="background:#fff001"></i></td><td><b>603</b> Yellow<small>row 1 col 1</small></td><td class="num">4.6 <span class="tag good">good</span></td><td class="num">40 · 2.0</td></tr><tr><td><i class="sw" style="background:#e3774d"></i></td><td><b>M18</b><small>#e3774d</small></td><td class="arrow">→</td><td><i class="sw" style="background:#ed714f"></i></td><td><b>783</b> Orange red<small>row 7 col 5</small></td><td class="num">3.4 <span class="tag good">good</span></td><td class="num">25 · 1.8</td></tr><tr><td><i class="sw" style="background:#f29931"></i></td><td><b>M19</b><small>#f29931</small></td><td class="arrow">→</td><td><i class="sw" style="background:#f49e15"></i></td><td><b>786</b> Yellow orange<small>row 8 col 3</small></td><td class="num">3.8 <span class="tag good">good</span></td><td class="num">18 · 1.7</td></tr><tr><td><i class="sw" style="background:#caa0a5"></i></td><td><b>M20</b><small>#caa0a5</small></td><td class="arrow">→</td><td><i class="sw" style="background:#e4b3b6"></i></td><td><b>630</b> Bean paste pink<small>row 5 col 4</small></td><td class="num">5.9 <span class="tag close">test first</span></td><td class="num">8 · 0.5</td></tr><tr><td><i class="sw" style="background:#636e3d"></i></td><td><b>M21</b><small>#636e3d</small></td><td class="arrow">→</td><td><i class="sw" style="background:#727946"></i></td><td><b>790</b> Olive green<small>row 7 col 20</small></td><td class="num">4.8 <span class="tag good">good</span></td><td class="num">17 · 1.5</td></tr><tr><td><i class="sw" style="background:#d3617d"></i></td><td><b>M22</b><small>#d3617d</small></td><td class="arrow">→</td><td><i class="sw" style="background:#d2849a"></i></td><td><b>772</b> Camellia<small>row 7 col 4</small></td><td class="num">9.1 <span class="tag close">test first</span></td><td class="num">60 · 2.8</td></tr><tr><td><i class="sw" style="background:#004a8b"></i></td><td><b>M23</b><small>#004a8b</small></td><td class="arrow">→</td><td><i class="sw" style="background:#03498e"></i></td><td><b>824</b> Midnight blue<small>row 4 col 17</small></td><td class="num">0.8 <span class="tag good">good</span></td><td class="num">25 · 1.4</td></tr><tr><td><i class="sw" style="background:#0082cb"></i></td><td><b>M24</b><small>#0082cb</small></td><td class="arrow">→</td><td><i class="sw" style="background:#0082b4"></i></td><td><b>616</b> Dazzle blue<small>row 2 col 9</small></td><td class="num">5.2 <span class="tag close">test first</span></td><td class="num">29 · 1.6</td></tr><tr><td><i class="sw" style="background:#d84c80"></i></td><td><b>M25</b><small>#d84c80</small></td><td class="arrow">→</td><td><i class="sw" style="background:#c2305d"></i></td><td><b>671</b> Wine red<small>row 4 col 11</small></td><td class="num">9.4 <span class="tag close">test first</span></td><td class="num">37 · 1.7</td></tr><tr><td><i class="sw" style="background:#fad8d1"></i></td><td><b>M26</b><small>#fad8d1</small></td><td class="arrow">→</td><td><i class="sw" style="background:#f9c9bb"></i></td><td><b>625</b> Cinnamon<small>row 5 col 3</small></td><td class="num">5.1 <span class="tag close">test first</span></td><td class="num">15 · 0.8</td></tr><tr><td><i class="sw" style="background:#8a3923"></i></td><td><b>M27</b><small>#8a3923</small></td><td class="arrow">→</td><td><i class="sw" style="background:#9a3732"></i></td><td><b>672</b> Brownish red<small>row 4 col 9</small></td><td class="num">6.3 <span class="tag close">test first</span></td><td class="num">38 · 1.7</td></tr><tr><td><i class="sw" style="background:#dabc80"></i></td><td><b>M28</b><small>#dabc80</small></td><td class="arrow">→</td><td><i class="sw" style="background:#e0b17b"></i></td><td><b>717</b> Shallow camel<small>row 4 col 19</small></td><td class="num">6.2 <span class="tag close">test first</span></td><td class="num">23 · 1.2</td></tr><tr><td><i class="sw" style="background:#d55b00"></i></td><td><b>M29</b><small>#d55b00</small></td><td class="arrow">→</td><td><i class="sw" style="background:#d05e1f"></i></td><td><b>785</b> Vermilion<small>row 8 col 20</small></td><td class="num">2.7 <span class="tag good">good</span></td><td class="num">19 · 1.1</td></tr><tr><td><i class="sw" style="background:#08613f"></i></td><td><b>M30</b><small>#08613f</small></td><td class="arrow">→</td><td><i class="sw" style="background:#015c3b"></i></td><td><b>795</b> Dark green<small>row 8 col 17</small></td><td class="num">1.6 <span class="tag good">good</span></td><td class="num">22 · 1.8</td></tr><tr><td><i class="sw" style="background:#72423a"></i></td><td><b>M31</b><small>#72423a</small></td><td class="arrow">→</td><td><i class="sw" style="background:#614e4a"></i></td><td><b>679</b> Grayish red<small>row 1 col 15</small></td><td class="num">10.0 <span class="tag close">test first</span></td><td class="num">30 · 1.9</td></tr><tr><td><i class="sw" style="background:#8e4d2b"></i></td><td><b>M32</b><small>#8e4d2b</small></td><td class="arrow">→</td><td><i class="sw" style="background:#7e493b"></i></td><td><b>620</b> Coffee<small>row 2 col 4</small></td><td class="num">7.5 <span class="tag pick">your pick</span></td><td class="num">37 · 2.0</td></tr><tr><td><i class="sw" style="background:#8c1d2d"></i></td><td><b>M33</b><small>#8c1d2d</small></td><td class="arrow">→</td><td><i class="sw" style="background:#94383b"></i></td><td><b>780</b> Brownish red<small>row 8 col 15</small></td><td class="num">5.4 <span class="tag close">test first</span></td><td class="num">41 · 1.4</td></tr><tr><td><i class="sw" style="background:#e8440b"></i></td><td><b>M34</b><small>#e8440b</small></td><td class="arrow">→</td><td><i class="sw" style="background:#e44327"></i></td><td><b>605</b> Red<small>row 1 col 4</small></td><td class="num">4.5 <span class="tag good">good</span></td><td class="num">25 · 0.8</td></tr><tr><td><i class="sw" style="background:#57291a"></i></td><td><b>M35</b><small>#57291a</small></td><td class="arrow">→</td><td><i class="sw" style="background:#7e493b"></i></td><td><b>620</b> Coffee<small>row 2 col 4</small></td><td class="num">11.2 <span class="tag pick">your pick</span></td><td class="num">16 · 1.0</td></tr><tr><td><i class="sw" style="background:#ad0029"></i></td><td><b>M36</b><small>#ad0029</small></td><td class="arrow">→</td><td><i class="sw" style="background:#b41d22"></i></td><td><b>781</b> Deep red<small>row 8 col 2</small></td><td class="num">5.2 <span class="tag close">test first</span></td><td class="num">29 · 0.7</td></tr></tbody></table></div>
+</main><script>
+const LIST = "1 x 603 Yellow\n1 x 605 Red\n1 x 606 Rose red\n2 x 608 Royal blue\n1 x 616 Dazzle blue\n1 x 620 Coffee\n1 x 625 Cinnamon\n1 x 628 Milk blue\n1 x 630 Bean paste pink\n2 x 645 Medieval yellow\n2 x 656 Earthy yellow\n2 x 665 Leaf green\n1 x 671 Wine red\n1 x 672 Brownish red\n1 x 679 Grayish red\n2 x 681 Group cyan\n1 x 684 Apricot yellow\n2 x 704 Red lips\n1 x 717 Shallow camel\n1 x 731 Sand dust\n1 x 772 Camellia\n2 x 773 Vintage purple\n1 x 780 Brownish red\n1 x 781 Deep red\n1 x 782 Vivid red\n1 x 783 Orange red\n1 x 785 Vermilion\n1 x 786 Yellow orange\n1 x 790 Olive green\n1 x 792 Old green\n1 x 795 Dark green\n2 x 823 Lake blue\n1 x 824 Midnight blue";
+const boxes = [...document.querySelectorAll('#buy input')];
+let got = {}; try { got = JSON.parse(localStorage.penGot || '{}'); } catch (e) {}
+const left = () => { const n = boxes.filter(b => !b.checked).length;
+  document.getElementById('left').textContent = n ? n + ' of ' + boxes.length + ' pens left to buy' : 'All pens bought ✓'; };
+boxes.forEach(b => { b.checked = !!got[b.dataset.no];
+  b.onchange = () => { got[b.dataset.no] = b.checked; try { localStorage.penGot = JSON.stringify(got); } catch (e) {} left(); }; });
+left();
+document.getElementById('reset').onclick = () => { boxes.forEach(b => b.checked = false); got = {}; try { localStorage.penGot = '{}'; } catch (e) {} left(); };
+document.getElementById('copy').onclick = e => { const b = e.target;
+  const done = () => { b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy list', 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(LIST).then(done, () => prompt('Copy:', LIST)); else prompt('Copy:', LIST); };
+</script></body></html>
