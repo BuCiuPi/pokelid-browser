@@ -122,42 +122,6 @@
   .fl:empty{display:none}
   #evbar{position:sticky;top:var(--hh,106px);z-index:4;background:var(--bg);padding:8px 0 2px;border-bottom:1px solid var(--line);margin-bottom:12px}
   #evbar .top{margin-bottom:8px}
-  #cb{display:none;padding:16px}
-  body.combo #cb{display:block}
-  body.combo main,body.combo .bar{display:none}
-  #cbbar{position:sticky;top:var(--hh,106px);z-index:4;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:12px}
-  .cbgoal{font-weight:600;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
-  #cbpresets{display:flex;flex-wrap:wrap;gap:8px}
-  #cbpresets button{padding:8px 14px;font-weight:600;border-radius:20px}
-  #cbpresets button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-  #cbstatus{font-size:15px;margin:4px 0;color:var(--ink)}#cbstatus.good{color:#2e9e5b;font-weight:600}#cbstatus.bad{color:#c0392b;font-weight:600}
-  #cbtray{display:flex;flex-wrap:wrap;gap:6px;max-height:70px;overflow:auto;padding:2px 0}
-  .cbsel{color:var(--mute);font-size:12px}
-  .cbchip{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:1px 4px 1px 8px;font-size:12px}
-  .cbchip button{border:0;background:none;padding:0 4px;cursor:pointer;color:var(--ink);font-size:14px}
-  .cbstep{font-size:16px;margin:18px 0 8px}.cbstep small{color:var(--mute);font-weight:400}
-  #cb .cbtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-  #cb input[type=number]{width:64px}
-  #cbpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
-  .cbtile{position:relative;background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer}
-  .cbtile:hover{border-color:var(--acc)}.cbtile.on{border-color:#2e9e5b;box-shadow:0 0 0 2px #2e9e5b55}
-  .cbtile img{width:100%;aspect-ratio:1;object-fit:contain;background:#9a9aa0;display:block}
-  .cbtile .tl{font-size:11px;font-weight:600;padding:3px 5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cbtile .ts{font-size:11px;color:var(--mute);padding:0 5px 4px}
-  .cbtile .tk{position:absolute;top:4px;right:4px;background:#2e9e5b;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;font-size:14px;line-height:22px}
-  #cbta{display:none;width:100%;height:90px;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
-  #cbpastetxt{font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
-  .cbadv{margin:24px 0;color:var(--mute)}.cbadv summary{cursor:pointer}
-  .cbcombo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
-  .cbcombo.pick{border-color:#2e9e5b;box-shadow:0 0 0 2px #2e9e5b55}
-  .cbcombo h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
-  .cbacts{margin-left:auto}.cbacts .pk.on{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
-  .cbsw{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-  .cbsw i{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);display:inline-block}
-  .cbrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  #cbsug{margin-bottom:14px}
-  .cbbadge{font-size:12px;color:var(--mute);margin-top:4px}.cbbadge b{font-size:14px;color:var(--ink)}.cbbadge .down{color:#2e9e5b;font-weight:600}
-  .cbadd{margin-top:4px;padding:3px 10px;font-size:13px;border-radius:12px}
   #ty{display:none;padding:16px}
   body.types #ty{display:block}
   body.types main,body.types .bar{display:none}
@@ -201,7 +165,7 @@
 <body>
 <header>
   <h1>PokeLid Browser</h1>
-  <div class="tabs"><button id="tAll" class="on">All</button><button id="tDash">Dashboard</button><button id="tPoke">Pokémon</button><button id="tScheme">Color scheme</button><button id="tEvo">Evolution stage</button><button id="tType">Type</button><button id="tCombo">Combo</button><!--MK-TAB--><button id="tMk">Marker combos</button><!--MK-TAB-END--></div>
+  <div class="tabs"><button id="tAll" class="on">All</button><button id="tDash">Dashboard</button><button id="tPoke">Pokémon</button><button id="tScheme">Color scheme</button><button id="tEvo">Evolution stage</button><button id="tType">Type</button><!--MK-TAB--><button id="tMk">Marker combos</button><!--MK-TAB-END--></div>
   <div class="bar">
     <input type="search" id="q" placeholder="Search Pokémon, place, prefecture…">
     <select id="region"><option value="">All regions</option></select>
@@ -234,48 +198,6 @@
     </div>
   </div>
   <div id="tygrid"></div>
-</section>
-<section id="cb">
-  <div id="cbbar">
-    <div class="cbgoal">What do you want to make?
-      <span id="cbpresets">
-        <button data-p="3,6">3 coasters · 6 colors</button>
-        <button data-p="6,8">6 coasters · 8 colors</button>
-        <button data-p="8,10">8 coasters · 10 colors</button>
-      </span>
-    </div>
-    <div id="cbstatus" class="count"></div>
-    <div id="cbtray"></div>
-    <div class="cbsel" id="cbselcount"></div>
-  </div>
-
-  <h2 class="cbstep">1 · Tap the coasters you have or like <small>(up to 33)</small></h2>
-  <div class="cbtools">
-    <input type="search" id="cbq" placeholder="Search…" style="min-width:180px">
-    <select id="cbcf"><option value="">Any # colors</option><option value="6">≤ 6 colors</option><option value="8">≤ 8 colors</option><option value="10">≤ 10 colors</option></select>
-    <label><input type="checkbox" id="cbonlysel"> Only chosen</label>
-    <button id="cbclear">Clear</button>
-    <span class="count" id="cbpickcount"></span>
-  </div>
-  <div id="cbpick"></div>
-  <div style="text-align:center;margin:12px"><button id="cbpickmore" style="display:none"></button></div>
-
-  <h2 class="cbstep">2 · Combos that match</h2>
-  <div id="cbsug"></div>
-  <div id="cbout"></div>
-  <div style="text-align:center;margin:16px"><button id="cbmore" style="display:none"></button></div>
-
-  <details class="cbadv"><summary>Advanced</summary>
-    <div class="cbtools">
-      <label>Coasters <input type="number" id="cbn" value="3" min="1" max="12"></label>
-      <label>Max colors <input type="number" id="cbk" value="6" min="1" max="30"></label>
-      <label title="Colors closer than this (RGB distance) count as the same marker">Shade tolerance <input type="number" id="cbtol" value="30" min="0" max="100"></label>
-      <label><input type="checkbox" id="cbblack" checked> Black outline not counted</label>
-    </div>
-    <div class="cbtools"><textarea id="cbpastetxt" placeholder="Paste serials to choose many at once, e.g. 20, 74, 209" style="flex:1;min-width:240px;height:44px"></textarea><button id="cbpasteadd">Choose these</button></div>
-    <div class="cbtools"><button id="cbexp">List my saved combos</button></div>
-    <textarea id="cbta" readonly></textarea>
-  </details>
 </section>
 <section id="ev">
   <div id="evbar">
@@ -377,7 +299,7 @@ function render(){
   $('grid').innerHTML = rows.map(cardHTML).join('');
 }
 document.addEventListener('click', e => {
-  if(!e.target.closest('#grid,#pkgrid,#csgrid,#evgrid,#tygrid,#cbout,#cbsug,.fl')) return;
+  if(!e.target.closest('#grid,#pkgrid,#csgrid,#evgrid,#tygrid,.fl')) return;
   const c = e.target.closest('.card'); if(!c) return;
   const x = L.find(l=>l.serial==c.dataset.s); window.x_pal = x.palette;
   $('dlg').innerHTML = `<div class="in">
@@ -401,7 +323,7 @@ fillPref(); render();
 
 // ---- tabs + dashboard ----
 function setTab(t){
-  document.body.classList.toggle('dashboard', t==='dash'); document.body.classList.toggle('combo', t==='combo'); $('tCombo').classList.toggle('on', t==='combo');
+  document.body.classList.toggle('dashboard', t==='dash');
   document.body.classList.toggle('pokemon', t==='poke'); document.body.classList.toggle('scheme', t==='scheme'); document.body.classList.toggle('evo', t==='evo'); document.body.classList.toggle('types', t==='types'); $('tType').classList.toggle('on', t==='types'); $('tEvo').classList.toggle('on', t==='evo'); $('tScheme').classList.toggle('on', t==='scheme');
   $('tAll').classList.toggle('on', t==='all'); $('tDash').classList.toggle('on', t==='dash'); $('tPoke').classList.toggle('on', t==='poke');
 /*MK-SET*/document.body.classList.toggle('markers', t==='markers'); $('tMk').classList.toggle('on', t==='markers');
@@ -461,185 +383,6 @@ $('tytypes').onclick = e => { const b=e.target.closest('[data-t]'); if(!b) retur
 $('tyclear').onclick = () => { tySel.clear(); tyRender(); };
 ['tymode','tyn'].forEach(i=>$(i).oninput=tyRender);
 $('tType').onclick = () => { setTab('types'); tyRender(); };
-// ---- combo tab: tap coasters (up to 33), combos + suggestions update automatically ----
-const CB_MAX = 33;
-const cbLoad = (k, d) => { try{ const v = localStorage[k]; return v == null ? d : JSON.parse(v); }catch(e){ return d; } };
-const cbStore = (k, v) => { try{ localStorage[k] = JSON.stringify(v); }catch(e){} };
-const cbBy = Object.fromEntries(L.map(x => [x.serial, x]));
-let cbSel = cbLoad('cbSel', []).filter(n => cbBy[n]).slice(0, CB_MAX);   // chosen coasters
-let cbMarks = cbLoad('cbMarks', {});                                      // starred combos
-let cbRes = [], cbLim = 20, cbPickLim = 96, cbSugLim = 12;
-const cbRgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2), 16));
-const cbCfg = () => ({ N:+$('cbn').value, K:+$('cbk').value, tol:+$('cbtol').value, noBlack:$('cbblack').checked });
-const cbSaveCfg = () => { const c = cbCfg(); cbStore('cbCfg', [c.N, c.K, c.tol, c.noBlack]); };
-const cbKey = r => r.s.join('-');
-
-// merge near-identical palette colors into one marker; prep(lid) -> {x, c:[marker indexes]}
-let cbMergeMemo = null;
-function cbMergeGet(tol, noBlack){
-  const key = tol + '|' + noBlack;
-  if(cbMergeMemo && cbMergeMemo.key === key) return cbMergeMemo;
-  const dist = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
-  const freq = {}; L.forEach(x => x.palette.forEach(c => freq[c] = (freq[c]||0) + 1));
-  const reps = []; Object.keys(freq).sort((a,b) => freq[b]-freq[a]).forEach(c => {
-    const a = cbRgb(c); if(!reps.some(r => dist(a, cbRgb(r)) <= tol)) reps.push(c); });
-  const cache = {}, repIdx = c => { if(c in cache) return cache[c]; const a = cbRgb(c);
-    return cache[c] = reps.findIndex(r => dist(a, cbRgb(r)) <= tol); };
-  const blackIdx = repIdx('#000000');
-  const prep = x => { const s = new Set(x.palette.map(repIdx)); if(noBlack) s.delete(blackIdx); return {x, c:[...s]}; };
-  return cbMergeMemo = {key, reps, prep};
-}
-
-// choose `need` items from pool so that base colors + their colors <= K markers; fewest colors first.
-function cbSearch(pool, need, K, base, R, cap, budget){
-  const cnt = new Int16Array(R); let used0 = 0;
-  base.forEach(j => { if(cnt[j]++ === 0) used0++; });
-  const out = [];
-  if(used0 > K) return {out, over:true, budget};
-  for(let k = Math.max(1, used0); k <= K && out.length < cap && budget > 0; k++){
-    let used = used0;
-    const rec = (st, ch) => {
-      if(out.length >= cap || budget <= 0) return;
-      if(ch.length === need){ if(used === k){ const c = []; for(let j=0;j<R;j++) if(cnt[j]>0) c.push(j); out.push({n:k, idx:ch.slice(), c}); } return; }
-      for(let i = st; i <= pool.length - (need - ch.length); i++){
-        if(--budget <= 0) return;
-        const cs = pool[i].c; let u = used; for(const j of cs) if(cnt[j]++ === 0) u++;
-        const prev = used; used = u;
-        if(used <= k){ ch.push(i); rec(i+1, ch); ch.pop(); }
-        used = prev; for(const j of cs) cnt[j]--;
-      }
-    };
-    rec(0, []);
-  }
-  return {out, over:false, budget};
-}
-
-// ---------- selecting coasters ----------
-let cbTimer = null;
-const cbAuto = () => { clearTimeout(cbTimer); cbTimer = setTimeout(cbFind, 120); };   // recompute after the last tap
-function cbSelChanged(){ cbStore('cbSel', cbSel); cbTrayRender(); cbPickRender(); cbAuto(); }
-function cbToggle(n){
-  const i = cbSel.indexOf(n);
-  if(i >= 0) cbSel.splice(i, 1);
-  else if(cbSel.length >= CB_MAX){ $('cbstatus').textContent = 'Maximum ' + CB_MAX + ' coasters — remove one first.'; return; }
-  else cbSel.push(n);
-  cbSelChanged();
-}
-function cbTrayRender(){
-  const {tol, noBlack} = cbCfg(), {prep} = cbMergeGet(tol, noBlack);
-  const have = new Set(); cbSel.forEach(n => prep(cbBy[n]).c.forEach(j => have.add(j)));
-  $('cbselcount').textContent = cbSel.length ? cbSel.length + ' chosen · ' + have.size + ' colors together' : '';
-  $('cbtray').innerHTML = cbSel.length ? cbSel.map(n =>
-    `<span class="cbchip">#${n} ${cbBy[n].pokemon.join('+')}<button data-rm="${n}" title="Remove">×</button></span>`).join('') : '';
-  const {N, K} = cbCfg();
-  document.querySelectorAll('#cbpresets [data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === N + ',' + K));
-}
-function cbPickRender(){
-  const {tol, noBlack} = cbCfg(), {prep} = cbMergeGet(tol, noBlack);
-  const q = $('cbq').value.trim().toLowerCase(), cf = +$('cbcf').value || 0, only = $('cbonlysel').checked;
-  const rows = L.map(x => ({x, n: prep(x).c.length})).filter(r =>
-    (!cf || r.n <= cf) && (!only || cbSel.includes(r.x.serial)) &&
-    (!q || (r.x.serial + ' ' + r.x.pokemon.join(' ') + ' ' + r.x.place + ' ' + r.x.pref).toLowerCase().includes(q)));
-  $('cbpickcount').textContent = rows.length + ' coasters';
-  $('cbpickmore').style.display = rows.length > cbPickLim ? 'inline-block' : 'none';
-  $('cbpickmore').textContent = 'Show more (' + Math.min(cbPickLim, rows.length) + ' of ' + rows.length + ')';
-  $('cbpick').innerHTML = rows.slice(0, cbPickLim).map(r => {
-    const on = cbSel.includes(r.x.serial);
-    return `<div class="cbtile${on?' on':''}" data-t="${r.x.serial}"><img loading="lazy" src="thumbs/${r.x.file.replace('.png','.webp')}" alt="">`+
-      `<div class="tl">#${r.x.serial} ${r.x.pokemon.join(' + ')}</div><div class="ts">${r.n} colors</div>${on?'<span class="tk">✓</span>':''}</div>`;
-  }).join('');
-}
-
-// ---------- combos ----------
-function cbFind(){
-  const {N, K, tol, noBlack} = cbCfg(); cbSaveCfg();
-  const {reps, prep} = cbMergeGet(tol, noBlack);
-  cbRes = []; cbLim = 20;
-  const done = (cls, text, sug) => { $('cbstatus').className = 'count ' + cls; $('cbstatus').innerHTML = text; cbRender(); if(sug) cbSuggest(); else $('cbsug').innerHTML = ''; };
-  if(!cbSel.length) return done('', 'Tap coasters below to start. Pick any number (up to ' + CB_MAX + ') — I will find the ones that go together.', false);
-  if(cbSel.length < N) return done('', 'Chosen ' + cbSel.length + ' — pick ' + (N - cbSel.length) + ' more for a ' + N + '-coaster combo. Best matches for your choice:', true);
-  const pool = cbSel.map(n => prep(cbBy[n])), CAP = 3000;
-  const r = cbSearch(pool, N, K, [], reps.length, CAP, 4e6);
-  cbRes = r.out.map(o => ({n:o.n, s:o.idx.map(i => pool[i].x.serial), c:o.c.map(j => reps[j])}));
-  cbRes.sort((a, b) => (cbMarks[cbKey(b)] === 'pick') - (cbMarks[cbKey(a)] === 'pick'));  // starred first
-  if(cbRes.length) return done('good', '✅ ' + cbRes.length + (cbRes.length >= CAP ? '+' : '') + ' combos of ' + N + ' coasters fit in ' + K + ' colors — best uses ' + cbRes.reduce((m, c) => Math.min(m, c.n), 99) + '.', false);
-  const b = cbSearch(pool, N, 60, [], reps.length, 1, 2e6);
-  done('bad', '❌ Nothing fits ' + K + ' colors yet' + (b.out.length ? ' — your best ' + N + '-coaster combo needs ' + b.out[0].n + '.' : '.') + ' Adding one of these helps:', true);
-}
-function cbRender(){
-  $('cbmore').style.display = cbRes.length > cbLim ? 'inline-block' : 'none';
-  $('cbmore').textContent = 'Show more (' + Math.min(cbLim, cbRes.length) + ' of ' + cbRes.length + ')';
-  $('cbout').innerHTML = cbRes.slice(0, cbLim).map(r => {
-    const k = cbKey(r), m = cbMarks[k] === 'pick';
-    return `<div class="cbcombo${m?' pick':''}"><h3>${r.n} colors<span class="cbacts"><button class="pk${m?' on':''}" data-k="${k}">${m?'★ Saved':'☆ Save'}</button></span></h3>`+
-      `<div class="cbsw">${r.c.map(c => `<i style="background:${c}" title="${c}"></i>`).join('')}</div>`+
-      `<div class="cbrow">${r.s.map(s => cardHTML(cbBy[s])).join('')}</div></div>`;
-  }).join('');
-}
-
-// Suggest coasters to ADD. With >= N chosen: outside coasters that lower the best combo's color need.
-// With fewer than N chosen: outside coasters that add the fewest new colors.
-function cbSuggest(){
-  const {N, tol, noBlack} = cbCfg(), {reps, prep} = cbMergeGet(tol, noBlack), box = $('cbsug');
-  const sel = cbSel.map(n => prep(cbBy[n])), have = new Set(sel.flatMap(p => p.c));
-  const outside = L.filter(x => !cbSel.includes(x.serial)).map(prep);
-  const sw = (idx, sz) => idx.map(j => `<i style="background:${reps[j]};${sz?`width:${sz}px;height:${sz}px`:''}" title="${reps[j]}"></i>`).join('');
-  let rows = [];
-  if(cbSel.length >= N){
-    const cur = cbSearch(sel, N, 60, [], reps.length, 1, 3e6), curBest = cur.out.length ? cur.out[0].n : Infinity;
-    outside.forEach(p => {
-      if(p.c.length >= curBest) return;
-      const r = cbSearch(sel, N - 1, curBest - 1, p.c, reps.length, 1, 40000);
-      if(r.out.length) rows.push({x:p.x, best:r.out[0].n, c:p.c.filter(j => !have.has(j)), with:r.out[0].idx.map(i => sel[i].x.serial)});
-    });
-    rows.sort((a,b) => a.best - b.best || a.c.length - b.c.length || a.x.serial - b.x.serial);
-    rows = rows.map(r => ({...r, badge:`Makes <b>${r.best}</b> colors <span class="down">(−${curBest - r.best})</span><br>together with #${r.with.join(', #')}`}));
-  } else {
-    rows = outside.map(p => { const nw = p.c.filter(j => !have.has(j)); return {x:p.x, add:nw.length, c:nw, total:have.size + nw.length, shared:p.c.length - nw.length}; })
-      .sort((a,b) => a.add - b.add || b.shared - a.shared || a.x.serial - b.x.serial);
-    rows = rows.map(r => ({...r, badge:`<b>+${r.add}</b> new color${r.add===1?'':'s'} → ${r.total} in total`}));
-  }
-  if(!rows.length){ box.innerHTML = '<p class="count">No single coaster lowers it — try choosing different ones.</p>'; return; }
-  box.innerHTML = `<div class="cbrow">` + rows.slice(0, cbSugLim).map(r => cardHTML(r.x).replace('<div class="pal">',
-    `<div class="cbbadge">${r.badge}</div><div class="cbsw" style="margin:4px 0">${sw(r.c, 16)}</div><button class="cbadd" data-add="${r.x.serial}">➕ Add #${r.x.serial}</button><div class="pal">`)).join('') + '</div>' +
-    (rows.length > cbSugLim ? `<div style="text-align:center;margin:12px"><button id="cbsugmore">Show more (${cbSugLim} of ${rows.length})</button></div>` : '');
-}
-
-// ---------- events ----------
-$('cbpick').addEventListener('click', e => { const t = e.target.closest('[data-t]'); if(t) cbToggle(+t.dataset.t); });
-$('cbtray').addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if(rm) cbToggle(+rm.dataset.rm); });
-$('cbsug').addEventListener('click', e => {
-  if(e.target.id === 'cbsugmore'){ e.stopPropagation(); cbSugLim += 12; cbSuggest(); return; }
-  const b = e.target.closest('[data-add]'); if(!b) return; e.stopPropagation();
-  cbSugLim = 12; const n = +b.dataset.add; if(!cbSel.includes(n)) cbToggle(n);
-});
-$('cbout').addEventListener('click', e => {
-  const b = e.target.closest('.cbacts button'); if(!b) return;
-  cbMarks[b.dataset.k] = cbMarks[b.dataset.k] === 'pick' ? '' : 'pick'; cbStore('cbMarks', cbMarks); cbRender();
-});
-document.querySelectorAll('#cbpresets [data-p]').forEach(b => b.onclick = () => {
-  const [n, k] = b.dataset.p.split(','); $('cbn').value = n; $('cbk').value = k; cbSaveCfg(); cbTrayRender(); cbAuto();
-});
-['cbq','cbcf','cbonlysel'].forEach(i => $(i).oninput = () => { cbPickLim = 96; cbPickRender(); });
-['cbtol','cbblack'].forEach(i => $(i).onchange = () => { cbSaveCfg(); cbTrayRender(); cbPickRender(); cbAuto(); });
-['cbn','cbk'].forEach(i => $(i).onchange = () => { cbSaveCfg(); cbTrayRender(); cbAuto(); });
-$('cbpickmore').onclick = () => { cbPickLim += 96; cbPickRender(); };
-$('cbclear').onclick = () => { if(!cbSel.length || confirm('Clear your chosen coasters?')){ cbSel = []; cbSelChanged(); } };
-$('cbpasteadd').onclick = () => {
-  const ns = [...new Set(($('cbpastetxt').value.match(/\d+/g) || []).map(Number))].filter(n => cbBy[n] && !cbSel.includes(n));
-  const room = CB_MAX - cbSel.length; cbSel.push(...ns.slice(0, room));
-  $('cbpastetxt').value = ''; cbSelChanged();
-  if(ns.length > room) $('cbstatus').textContent = 'Added ' + room + ' (limit ' + CB_MAX + ' reached, ' + (ns.length - room) + ' skipped)';
-};
-$('cbmore').onclick = () => { cbLim += 20; cbRender(); };
-$('cbexp').onclick = () => {
-  const t = Object.keys(cbMarks).filter(k => cbMarks[k] === 'pick').map(k => k.split('-').map(s => s + ' ' + (cbBy[s] ? cbBy[s].pokemon.join('/') : '')).join(' | ')).join('\n');
-  $('cbta').style.display = 'block'; $('cbta').value = t || '(nothing saved yet — press ☆ Save on a combo)'; $('cbta').select();
-};
-const cbSv = cbLoad('cbCfg', null);
-if(cbSv){ $('cbn').value = cbSv[0]; $('cbk').value = cbSv[1]; $('cbtol').value = cbSv[2]; $('cbblack').checked = cbSv[3]; }
-$('tCombo').onclick = () => { setTab('combo'); cbTrayRender(); cbPickRender(); cbFind(); };
-cbTrayRender(); cbPickRender();
 // ---- evolution trees ----
 const FAMS = window.FAMS;
 const walk = function*(t){ yield t; for(const c of t.c) yield* walk(c); };
@@ -768,7 +511,7 @@ $('dash').onclick = e => {
 };
 dashboard();
 schemeRender(); evoRender(); treeRender(); tyRender();
-try{ if(['dash','poke','scheme','evo','types','combo','markers'].includes(localStorage.tab)) setTab(localStorage.tab); }catch(e){}/*MK-JS*/
+try{ if(['dash','poke','scheme','evo','types','markers'].includes(localStorage.tab)) setTab(localStorage.tab); }catch(e){}/*MK-JS*/
 // ---- marker combos (built by PokemonLid scripts/marker_tab/build.py) ----
 (function(){
   const D = window.MKC; if (!D) return;
