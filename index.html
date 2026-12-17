@@ -160,12 +160,52 @@
   #mk .mkty{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;border:1px solid var(--line);margin:2px 3px 0 0;color:var(--mute)}
   #mk .mkch{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
   #mk .mkch i{width:12px;height:12px;border-radius:3px;border:1px solid #8886;display:inline-block}
+
+  #mc{display:none;padding:0 16px 16px;max-width:1200px;margin:0 auto}
+  body.make #mc{display:block}
+  body.make main,body.make .bar{display:none}
+  #mcbar{position:sticky;top:var(--hh,106px);z-index:4;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+  .mcgoal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+  #mcgoals{display:flex;flex-wrap:wrap;gap:6px}
+  #mcgoals button{border-radius:18px;font-weight:600;padding:6px 12px}
+  #mcstatus{font-size:15px;font-weight:600;margin:4px 0}
+  #mcstatus.ok{color:#2e9e5b}#mcstatus.over{color:#d9480f}
+  #mcstatus small{font-weight:400;color:var(--mute);margin-left:6px}
+  #mcmarkers{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+  #mcmarkers i{width:22px;height:22px;border-radius:5px;border:1px solid #8886;display:inline-block}
+  #mcmarkers i.slot{background:none;border-style:dashed}
+  #mcchosen{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;max-height:96px;overflow:auto}
+  .mcchip{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);border-radius:18px;padding:2px 4px 2px 2px;font-size:12px}
+  .mcchip img{width:28px;height:28px;border-radius:50%}
+  .mcchip button{border:0;background:none;padding:0 6px;font-size:15px;cursor:pointer}
+  .mcacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .mcacts input{min-width:200px;flex:0 1 240px}
+  .mcstep{font-size:16px;margin:18px 0 8px}.mcstep small{color:var(--mute);font-weight:400}
+  .mctools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .mctools label{color:var(--mute);display:flex;gap:6px;align-items:center}
+  .mctools input[type=search]{min-width:180px;flex:0 1 240px}
+  #mcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .mctile{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;min-width:0;text-align:left;color:var(--ink);font:inherit}
+  .mctile:hover{border-color:var(--acc)}
+  .mctile:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .mctile img{width:100%;height:auto;display:block;border-radius:50%}
+  .mctile .n{font-weight:600;font-size:12px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mctile .p{font-size:11px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mcnew{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-top:4px}
+  .mcnew.z{background:#2e9e5b;color:#fff}.mcnew.f{background:#e3f4e9;color:#1f7a44}.mcnew.x{background:#fde8df;color:#b3410c}
+  @media (prefers-color-scheme:dark){.mcnew.f{background:#1d3a28;color:#7fd6a0}.mcnew.x{background:#3d2218;color:#f3a37b}}
+  .mctile .ty{font-size:10px;color:var(--mute)}
+  .mctile.dim{opacity:.45}
+  .mcsv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .mcsv .imgs{display:flex;gap:4px}.mcsv .imgs img{width:40px;height:40px;border-radius:50%}
+  .mcsv .txt{flex:1;min-width:160px}.mcsv .txt small{color:var(--mute)}
+  #mk .mkedit{margin-left:auto;padding:3px 10px;font-size:12px;border-radius:12px}
 /*MK-CSS-END*/</style>
 </head>
 <body>
 <header>
   <h1>PokeLid Browser</h1>
-  <div class="tabs"><button id="tAll" class="on">All</button><button id="tDash">Dashboard</button><button id="tPoke">Pokémon</button><button id="tScheme">Color scheme</button><button id="tEvo">Evolution stage</button><button id="tType">Type</button><!--MK-TAB--><button id="tMk">Marker combos</button><!--MK-TAB-END--></div>
+  <div class="tabs"><button id="tAll" class="on">All</button><button id="tDash">Dashboard</button><button id="tPoke">Pokémon</button><button id="tScheme">Color scheme</button><button id="tEvo">Evolution stage</button><button id="tType">Type</button><!--MK-TAB--><button id="tMk">Marker combos</button><button id="tMake">Make a combo</button><!--MK-TAB-END--></div>
   <div class="bar">
     <input type="search" id="q" placeholder="Search Pokémon, place, prefecture…">
     <select id="region"><option value="">All regions</option></select>
@@ -256,6 +296,31 @@
   <p class="mknote">Coasters in a combo share one marker set and a theme (type, family, Grass + Fire + Water trio, generation, starter, legendary, region). Pictures and colors are each coaster's reduced marker colors; black, white and gray come printed on the coaster and are not counted.</p>
   <div id="mklist"></div>
 </section>
+
+<section id="mc">
+  <div id="mcbar">
+    <div class="mcgoal"><b>Goal</b><span id="mcgoals"></span></div>
+    <div id="mcstatus"></div>
+    <div id="mcmarkers"></div>
+    <div id="mcchosen"></div>
+    <div class="mcacts">
+      <button id="mcsave">Save combo</button>
+      <button id="mcclear">Clear</button>
+      <input type="search" id="mcload" placeholder="Start from a suggestion ID (3C-04)">
+    </div>
+  </div>
+  <h2 class="mcstep">Tap coasters to add them <small>(sorted by how few new markers they bring)</small></h2>
+  <div class="mctools">
+    <input type="search" id="mcq" placeholder="Pokémon, place or serial">
+    <select id="mctype"><option value="">Any type</option></select>
+    <label><input type="checkbox" id="mcfit"> only ones that still fit</label>
+    <label><input type="checkbox" id="mcsame"> share a type with my coasters</label>
+  </div>
+  <div id="mcgrid"></div>
+  <div style="text-align:center;margin:12px"><button id="mcmore" style="display:none"></button></div>
+  <h2 class="mcstep">My saved combos</h2>
+  <div id="mcsaved"></div>
+</section>
 <!--MK-SEC-END--><script src="data.js"></script><!--MK-DATA--><script src="marker_combos.js"></script><!--MK-DATA-END-->
 <script>
 const L = window.LIDS, $ = id => document.getElementById(id);
@@ -327,6 +392,7 @@ function setTab(t){
   document.body.classList.toggle('pokemon', t==='poke'); document.body.classList.toggle('scheme', t==='scheme'); document.body.classList.toggle('evo', t==='evo'); document.body.classList.toggle('types', t==='types'); $('tType').classList.toggle('on', t==='types'); $('tEvo').classList.toggle('on', t==='evo'); $('tScheme').classList.toggle('on', t==='scheme');
   $('tAll').classList.toggle('on', t==='all'); $('tDash').classList.toggle('on', t==='dash'); $('tPoke').classList.toggle('on', t==='poke');
 /*MK-SET*/document.body.classList.toggle('markers', t==='markers'); $('tMk').classList.toggle('on', t==='markers');
+  document.body.classList.toggle('make', t==='make'); $('tMake').classList.toggle('on', t==='make');
   /*MK-SET-END*/  try{localStorage.tab=t}catch(e){}
   if(window.syncHH) syncHH();
 }
@@ -511,7 +577,7 @@ $('dash').onclick = e => {
 };
 dashboard();
 schemeRender(); evoRender(); treeRender(); tyRender();
-try{ if(['dash','poke','scheme','evo','types','markers'].includes(localStorage.tab)) setTab(localStorage.tab); }catch(e){}/*MK-JS*/
+try{ if(['dash','poke','scheme','evo','types','markers','make'].includes(localStorage.tab)) setTab(localStorage.tab); }catch(e){}/*MK-JS*/
 // ---- marker combos (built by PokemonLid scripts/marker_tab/build.py) ----
 (function(){
   const D = window.MKC; if (!D) return;
@@ -547,13 +613,125 @@ try{ if(['dash','poke','scheme','evo','types','markers'].includes(localStorage.t
       const cnt = t.fit == null ? '' : `<span class="bdg">${t.fit} combos fit · ${t.plus1} with +1 marker</span>`;
       return `<h2>${esc(t.theme)} <span class="bdg ${over > 0 ? 'over' : 'ok'}">best ${u} markers${over > 0 ? ` · ${over} over` : ' · fits'}</span>${cnt}</h2>` +
         t.combos.filter(c => (!fit || c.markers.length <= s.hi) && match(c)).map(c => `<div class="mkc">
-          <div class="mkm"><span class="mkid" title="click to copy">${c.id}</span><b>${c.markers.length} markers</b>${c.markers.map(mk).join('')}</div>
+          <div class="mkm"><span class="mkid" title="click to copy">${c.id}</span><b>${c.markers.length} markers</b>${c.markers.map(mk).join('')}<button class="mkedit" data-id="${c.id}">Edit in Make a combo</button></div>
           <div class="mkl">${c.lids.map(lid).join('')}</div></div>`).join('');
     }).join('') || '<p class="mknote">No combo matches.</p>';
   };
   $('tMk').onclick = () => { setTab('markers'); mkRender(); };
   mkRender();
   try { if (localStorage.tab === 'markers') setTab('markers'); } catch(e) {}
+})();
+
+// ---- make a combo (built by PokemonLid scripts/marker_tab/build.py) ----
+(function(){
+  const D = window.MKC; if (!D) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ld = (k, d) => { try { const v = localStorage[k]; return v == null ? d : JSON.parse(v); } catch(e) { return d; } };
+  const sv = (k, v) => { try { localStorage[k] = JSON.stringify(v); } catch(e) {} };
+  const GOALS = D.sizes.map(s => ({N: s.N, K: s.hi}));
+  const all = Object.keys(D.lids).map(Number).sort((a, b) => a - b);
+  const L = n => D.lids[n];
+  const typesOf = n => [...new Set(L(n).mons.flatMap(m => m.types))];
+  const nameOf = n => L(n).mons.map(m => m.name).join(', ');
+  let goal = ld('mcGoal', GOALS[0]);
+  let chosen = ld('mcChosen', []).filter(n => D.lids[n]);
+  let saved = ld('mcSaved', []);
+  let lim = 60;
+
+  $('mcgoals').innerHTML = GOALS.map((g, i) => `<button data-i="${i}">${g.N} coasters · ${g.K} markers</button>`).join('');
+  $('mctype').innerHTML += [...new Set(all.flatMap(typesOf))].sort().map(t => `<option>${esc(t)}</option>`).join('');
+
+  const union = list => [...new Set(list.flatMap(n => L(n).colors))].sort();
+  function theme(list){
+    if (list.length < 2) return '';
+    const t = list.map(typesOf).reduce((a, b) => a.filter(x => b.includes(x)));
+    if (t.length) return `all ${t.join(' / ')} type`;
+    const fam = list.map(n => L(n).mons.map(m => m.family)).reduce((a, b) => a.filter(x => b.includes(x)));
+    return fam.length ? `all ${fam[0]} family` : '';
+  }
+  function save(){ sv('mcChosen', chosen); sv('mcGoal', goal); }
+
+  window.mcRender = function(){
+    document.querySelectorAll('#mcgoals button').forEach((b, i) => b.classList.toggle('on', GOALS[i].N === goal.N && GOALS[i].K === goal.K));
+    const u = union(chosen), left = goal.N - chosen.length, th = theme(chosen);
+    const over = u.length > goal.K;
+    const st = $('mcstatus');
+    st.className = over ? 'over' : (left <= 0 ? 'ok' : '');
+    st.innerHTML = `${chosen.length} of ${goal.N} coasters · ${u.length} of ${goal.K} markers` +
+      (over ? ` — ${u.length - goal.K} too many markers` : left > 0 ? `<small>pick ${left} more</small>` : left === 0 ? ' — done!' : ` — ${-left} more than the goal`) +
+      (th ? `<small>theme: ${esc(th)}</small>` : '');
+    $('mcmarkers').innerHTML = u.map(c => `<i style="background:${c}" title="${(D.ids[c] || '') + ' ' + c}"></i>`).join('') +
+      Array(Math.max(0, goal.K - u.length)).fill('<i class="slot" title="free marker"></i>').join('');
+    $('mcchosen').innerHTML = chosen.map(n => `<span class="mcchip"><img src="reduced/${n}.webp" alt="">#${n} ${esc(nameOf(n))}<button data-rm="${n}" aria-label="remove #${n}">×</button></span>`).join('') ||
+      '<span class="mks" style="color:var(--mute)">No coasters yet. Tap one below, or start from a suggestion ID.</span>';
+    // grid: every coaster not chosen, sorted by how many new markers it adds
+    const q = $('mcq').value.trim().toLowerCase().replace('#', ''), ty = $('mctype').value, fit = $('mcfit').checked, same = $('mcsame').checked;
+    const mine = new Set(chosen.flatMap(typesOf));
+    let rows = all.filter(n => !chosen.includes(n)).map(n => {
+      const nw = L(n).colors.filter(c => !u.includes(c)).length;
+      const share = typesOf(n).filter(t => mine.has(t)).length;
+      return {n, nw, tot: u.length + nw, share};
+    }).filter(r => (!q || String(r.n) === q.replace(/^0+/, '') || (nameOf(r.n) + ' ' + L(r.n).place).toLowerCase().includes(q)) &&
+                   (!ty || typesOf(r.n).includes(ty)) && (!fit || r.tot <= goal.K) && (!same || !chosen.length || r.share));
+    rows.sort((a, b) => a.nw - b.nw || b.share - a.share || a.n - b.n);
+    $('mcgrid').innerHTML = rows.slice(0, lim).map(r => {
+      const cls = r.nw === 0 ? 'z' : r.tot <= goal.K ? 'f' : 'x';
+      return `<button class="mctile${r.tot > goal.K ? ' dim' : ''}" data-add="${r.n}" title="add #${r.n}">
+        <img loading="lazy" src="reduced/${r.n}.webp" alt="#${r.n}">
+        <div class="n">#${r.n} ${esc(nameOf(r.n))}</div>
+        <div class="p">${esc(L(r.n).place)}</div>
+        <div class="ty">${typesOf(r.n).map(esc).join(' · ')}</div>
+        <span class="mcnew ${cls}">${r.nw === 0 ? 'no new marker' : `+${r.nw} new · ${r.tot} total`}</span></button>`;
+    }).join('') || '<p class="mknote">No coaster matches these filters.</p>';
+    $('mcmore').style.display = rows.length > lim ? '' : 'none';
+    $('mcmore').textContent = `Show more (${rows.length - lim} left)`;
+    $('mcsaved').innerHTML = saved.map((s, i) => `<div class="mcsv">
+        <div class="imgs">${s.lids.map(n => `<img src="reduced/${n}.webp" alt="#${n}" title="#${n}">`).join('')}</div>
+        <div class="txt"><b>${esc(s.name)}</b> · ${s.lids.length} coasters · ${union(s.lids).length} markers<br><small>${s.lids.map(n => '#' + n).join(', ')}</small></div>
+        <button data-open="${i}">Open</button><button data-copy="${i}">Copy list</button><button data-del="${i}">Delete</button></div>`).join('') ||
+      '<p class="mknote">Saved combos stay in this browser.</p>';
+  };
+  window.mcLoad = function(lids, N, K){
+    chosen = lids.filter(n => D.lids[n]);
+    const g = GOALS.find(g => g.N === N && g.K === K); if (g) goal = g;
+    save(); setTab('make'); mcRender(); window.scrollTo(0, 0);
+  };
+  $('mcgoals').onclick = e => { const b = e.target.closest('button'); if (!b) return; goal = GOALS[+b.dataset.i]; save(); mcRender(); };
+  $('mcgrid').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; chosen.push(+b.dataset.add); save(); mcRender(); };
+  $('mcchosen').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; chosen = chosen.filter(n => n !== +b.dataset.rm); save(); mcRender(); };
+  $('mcclear').onclick = () => { chosen = []; save(); mcRender(); };
+  $('mcsave').onclick = () => {
+    if (!chosen.length) return;
+    saved.unshift({name: `My combo ${saved.length + 1}`, lids: chosen.slice()}); sv('mcSaved', saved); mcRender();
+    $('mcsave').textContent = 'Saved ✓'; setTimeout(() => { $('mcsave').textContent = 'Save combo'; }, 1500);
+  };
+  $('mcsaved').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.open != null) { chosen = saved[+b.dataset.open].lids.slice(); save(); mcRender(); window.scrollTo(0, 0); }
+    if (b.dataset.del != null) { saved.splice(+b.dataset.del, 1); sv('mcSaved', saved); mcRender(); }
+    if (b.dataset.copy != null) {
+      const s = saved[+b.dataset.copy], txt = `${s.name}: ${s.lids.join(', ')} (${union(s.lids).length} markers: ${union(s.lids).map(c => (D.ids[c] || '') + ' ' + c).join(', ')})`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Copied ✓'; }, () => { prompt('Copy:', txt); });
+    }
+  };
+  $('mcload').onchange = () => {
+    const id = $('mcload').value.trim().toUpperCase();
+    for (const s of D.sizes) for (const t of s.themes) for (const c of t.combos)
+      if (c.id === id) { $('mcload').value = ''; return mcLoad(c.lids, s.N, s.hi); }
+    $('mcload').value = ''; $('mcload').placeholder = `${id} not found — try 3C-04`;
+  };
+  ['mcq', 'mctype', 'mcfit', 'mcsame'].forEach(i => $(i).oninput = () => { lim = 60; mcRender(); });
+  $('mcmore').onclick = () => { lim += 60; mcRender(); };
+  // "Edit" on every Marker combos card opens it here
+  $('mklist').addEventListener('click', e => {
+    const b = e.target.closest('.mkedit'); if (!b) return;
+    const s = D.sizes.find(s => s.themes.some(t => t.combos.some(c => c.id === b.dataset.id)));
+    const c = s.themes.flatMap(t => t.combos).find(c => c.id === b.dataset.id);
+    mcLoad(c.lids, s.N, s.hi);
+  });
+  $('tMake').onclick = () => { setTab('make'); mcRender(); };
+  mcRender();
+  try { if (localStorage.tab === 'make') setTab('make'); } catch(e) {}
 })();
 /*MK-JS-END*/
 </script>
