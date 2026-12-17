@@ -168,6 +168,8 @@
   .mcgoal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
   #mcgoals{display:flex;flex-wrap:wrap;gap:6px}
   #mcgoals button{border-radius:18px;font-weight:600;padding:6px 12px}
+  .mcgoal label{display:flex;gap:6px;align-items:center;color:var(--mute)}
+  .mcgoal input[type=number]{width:64px}
   #mcstatus{font-size:15px;font-weight:600;margin:4px 0}
   #mcstatus.ok{color:#2e9e5b}#mcstatus.over{color:#d9480f}
   #mcstatus small{font-weight:400;color:var(--mute);margin-left:6px}
@@ -299,7 +301,9 @@
 
 <section id="mc">
   <div id="mcbar">
-    <div class="mcgoal"><b>Goal</b><span id="mcgoals"></span></div>
+    <div class="mcgoal"><b>Goal</b><span id="mcgoals"></span>
+      <label>Coasters <input type="number" id="mcn" min="1" max="20" step="1"></label>
+      <label>Max markers <input type="number" id="mck" min="1" max="36" step="1"></label></div>
     <div id="mcstatus"></div>
     <div id="mcmarkers"></div>
     <div id="mcchosen"></div>
@@ -634,6 +638,7 @@ try{ if(['dash','poke','scheme','evo','types','markers','make'].includes(localSt
   const typesOf = n => [...new Set(L(n).mons.flatMap(m => m.types))];
   const nameOf = n => L(n).mons.map(m => m.name).join(', ');
   let goal = ld('mcGoal', GOALS[0]);
+  if (!(goal.N >= 1 && goal.K >= 1)) goal = GOALS[0];
   let chosen = ld('mcChosen', []).filter(n => D.lids[n]);
   let saved = ld('mcSaved', []);
   let lim = 60;
@@ -653,6 +658,8 @@ try{ if(['dash','poke','scheme','evo','types','markers','make'].includes(localSt
 
   window.mcRender = function(){
     document.querySelectorAll('#mcgoals button').forEach((b, i) => b.classList.toggle('on', GOALS[i].N === goal.N && GOALS[i].K === goal.K));
+    if (document.activeElement !== $('mcn')) $('mcn').value = goal.N;
+    if (document.activeElement !== $('mck')) $('mck').value = goal.K;
     const u = union(chosen), left = goal.N - chosen.length, th = theme(chosen);
     const over = u.length > goal.K;
     const st = $('mcstatus');
@@ -693,10 +700,16 @@ try{ if(['dash','poke','scheme','evo','types','markers','make'].includes(localSt
   };
   window.mcLoad = function(lids, N, K){
     chosen = lids.filter(n => D.lids[n]);
-    const g = GOALS.find(g => g.N === N && g.K === K); if (g) goal = g;
+    goal = {N, K};
     save(); setTab('make'); mcRender(); window.scrollTo(0, 0);
   };
-  $('mcgoals').onclick = e => { const b = e.target.closest('button'); if (!b) return; goal = GOALS[+b.dataset.i]; save(); mcRender(); };
+  $('mcgoals').onclick = e => { const b = e.target.closest('button'); if (!b) return; goal = {...GOALS[+b.dataset.i]}; save(); mcRender(); };
+  const setGoal = () => {                                   // own goal: any number of coasters and markers
+    const N = Math.round(+$('mcn').value), K = Math.round(+$('mck').value);
+    if (N >= 1 && N <= 20 && K >= 1 && K <= 36) { goal = {N, K}; save(); mcRender(); }
+  };
+  $('mcn').oninput = setGoal; $('mck').oninput = setGoal;
+  $('mcn').onblur = $('mck').onblur = () => mcRender();
   $('mcgrid').onclick = e => { const b = e.target.closest('[data-add]'); if (!b) return; chosen.push(+b.dataset.add); save(); mcRender(); };
   $('mcchosen').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; chosen = chosen.filter(n => n !== +b.dataset.rm); save(); mcRender(); };
   $('mcclear').onclick = () => { chosen = []; save(); mcRender(); };
