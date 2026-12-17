@@ -172,12 +172,36 @@
   .tg span img{width:18px;height:18px;object-fit:contain;background:rgba(255,255,255,.85);border-radius:50%}
   .tb{display:inline-block;border-radius:8px;padding:0 6px;font-size:10px;font-weight:600;text-transform:capitalize;color:#fff;margin-left:2px}
   code{font-size:12px;word-break:break-all;color:var(--mute)}
-</style>
+/*MK-CSS*/
+  #mk{display:none;padding:16px;max-width:1200px;margin:0 auto}
+  body.markers #mk{display:block}
+  body.markers main,body.markers .bar{display:none}
+  #mk .mkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+  #mk .mkbar label{color:var(--mute);display:flex;gap:6px;align-items:center}
+  #mk .mkbar input[type=search]{min-width:200px;flex:0 1 260px}
+  #mk .mknote{color:var(--mute);margin:4px 0 12px}
+  #mk h2{font-size:16px;margin:22px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #mk .bdg{font-size:12px;font-weight:400;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mute)}
+  #mk .bdg.ok{color:#2e9e5b;border-color:#2e9e5b}#mk .bdg.over{color:#d9480f;border-color:#d9480f}
+  #mk .mkc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  #mk .mkm{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-bottom:10px;align-items:center;font-variant-numeric:tabular-nums}
+  #mk .mkm b{color:var(--mute);font-weight:400}
+  #mk .mksw{width:18px;height:18px;border-radius:4px;border:1px solid #8886;display:inline-block;vertical-align:middle;margin-right:4px}
+  #mk .mkid{font:600 13px ui-monospace,Consolas,monospace;padding:2px 8px;border-radius:6px;background:var(--ink);color:var(--bg);cursor:pointer}
+  #mk .mkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  #mk .mkl>div{min-width:0}
+  #mk .mkl img{width:100%;height:auto;display:block;border-radius:50%}
+  #mk .mkt{font-weight:600;margin-top:6px}
+  #mk .mks{color:var(--mute);font-size:12px}
+  #mk .mkty{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;border:1px solid var(--line);margin:2px 3px 0 0;color:var(--mute)}
+  #mk .mkch{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+  #mk .mkch i{width:12px;height:12px;border-radius:3px;border:1px solid #8886;display:inline-block}
+/*MK-CSS-END*/</style>
 </head>
 <body>
 <header>
   <h1>PokeLid Browser</h1>
-  <div class="tabs"><button id="tAll" class="on">All</button><button id="tDash">Dashboard</button><button id="tPoke">Pokémon</button><button id="tScheme">Color scheme</button><button id="tEvo">Evolution stage</button><button id="tType">Type</button><button id="tCombo">Combo</button></div>
+  <div class="tabs"><button id="tAll" class="on">All</button><button id="tDash">Dashboard</button><button id="tPoke">Pokémon</button><button id="tScheme">Color scheme</button><button id="tEvo">Evolution stage</button><button id="tType">Type</button><button id="tCombo">Combo</button><!--MK-TAB--><button id="tMk">Marker combos</button><!--MK-TAB-END--></div>
   <div class="bar">
     <input type="search" id="q" placeholder="Search Pokémon, place, prefecture…">
     <select id="region"><option value="">All regions</option></select>
@@ -301,7 +325,16 @@
   <div id="pkgrid"></div>
 </section>
 <dialog id="dlg"></dialog>
-<script src="data.js"></script>
+<!--MK-SEC-->
+<section id="mk">
+  <div class="mkbar"><span id="mksizes"></span>
+    <label><input type="checkbox" id="mkfit"> only combos inside the limit</label>
+    <input type="search" id="mkq" placeholder="combo ID or serial (3C-04, 74)"></div>
+  <p class="mknote" id="mknote"></p>
+  <p class="mknote">Coasters in a combo share one marker set and a theme (type, family, Grass + Fire + Water trio, generation, starter, legendary, region). Pictures and colors are each coaster's reduced marker colors; black, white and gray come printed on the coaster and are not counted.</p>
+  <div id="mklist"></div>
+</section>
+<!--MK-SEC-END--><script src="data.js"></script><!--MK-DATA--><script src="marker_combos.js"></script><!--MK-DATA-END-->
 <script>
 const L = window.LIDS, $ = id => document.getElementById(id);
 let desc = false;
@@ -371,7 +404,8 @@ function setTab(t){
   document.body.classList.toggle('dashboard', t==='dash'); document.body.classList.toggle('combo', t==='combo'); $('tCombo').classList.toggle('on', t==='combo');
   document.body.classList.toggle('pokemon', t==='poke'); document.body.classList.toggle('scheme', t==='scheme'); document.body.classList.toggle('evo', t==='evo'); document.body.classList.toggle('types', t==='types'); $('tType').classList.toggle('on', t==='types'); $('tEvo').classList.toggle('on', t==='evo'); $('tScheme').classList.toggle('on', t==='scheme');
   $('tAll').classList.toggle('on', t==='all'); $('tDash').classList.toggle('on', t==='dash'); $('tPoke').classList.toggle('on', t==='poke');
-  try{localStorage.tab=t}catch(e){}
+/*MK-SET*/document.body.classList.toggle('markers', t==='markers'); $('tMk').classList.toggle('on', t==='markers');
+  /*MK-SET-END*/  try{localStorage.tab=t}catch(e){}
   if(window.syncHH) syncHH();
 }
 $('tAll').onclick = () => setTab('all');
@@ -734,7 +768,51 @@ $('dash').onclick = e => {
 };
 dashboard();
 schemeRender(); evoRender(); treeRender(); tyRender();
-try{ if(['dash','poke','scheme','evo','types','combo'].includes(localStorage.tab)) setTab(localStorage.tab); }catch(e){}
+try{ if(['dash','poke','scheme','evo','types','combo','markers'].includes(localStorage.tab)) setTab(localStorage.tab); }catch(e){}/*MK-JS*/
+// ---- marker combos (built by PokemonLid scripts/marker_tab/build.py) ----
+(function(){
+  const D = window.MKC; if (!D) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ld = (k, d) => { try { const v = localStorage[k]; return v == null ? d : JSON.parse(v); } catch(e) { return d; } };
+  const sv = (k, v) => { try { localStorage[k] = JSON.stringify(v); } catch(e) {} };
+  let cur = ld('mkTab', D.sizes[0].key);
+  if (!D.sizes.some(s => s.key === cur)) cur = D.sizes[0].key;
+  $('mkfit').checked = ld('mkFit', false);
+  $('mksizes').innerHTML = D.sizes.map(s => `<button data-k="${esc(s.key)}">${s.N} coasters · max ${s.hi}</button>`).join(' ');
+  $('mksizes').onclick = e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.k; sv('mkTab', cur); mkRender(); } };
+  $('mkfit').onchange = () => { sv('mkFit', $('mkfit').checked); mkRender(); };
+  $('mkq').oninput = () => mkRender();
+  $('mklist').onclick = e => { const b = e.target.closest('.mkid');
+    if (b && navigator.clipboard) navigator.clipboard.writeText(b.textContent).then(() => { b.title = 'copied'; }, () => {}); };
+  const mk = h => `<span><i class="mksw" style="background:${h}"></i>${D.ids[h] || ''} ${h}</span>`;
+  const lid = n => { const l = D.lids[n];
+    return `<div><img loading="lazy" src="reduced/${n}.webp" alt="#${n}">
+      <div class="mkt">#${n} ${esc(l.mons.map(m => m.name).join(', '))}</div>
+      <div class="mks">${esc(l.place)} · ${l.colors.length} colors</div>
+      <div>${[...new Set(l.mons.flatMap(m => m.types))].map(t => `<span class="mkty">${esc(t)}</span>`).join('')}</div>
+      <div class="mkch">${l.colors.map(c => `<i style="background:${c}" title="${c}"></i>`).join('')}</div></div>`; };
+  window.mkRender = function(){
+    const q = $('mkq').value.trim().toUpperCase();
+    if (/^\d+C-/.test(q)) { const hit = D.sizes.find(s => s.themes.some(t => t.combos.some(c => c.id === q))); if (hit) cur = hit.key; }
+    const s = D.sizes.find(s => s.key === cur), fit = $('mkfit').checked;
+    const match = c => !q || c.id === q || (!/C-/.test(q) && c.lids.some(n => String(n) === q.replace('#', '').replace(/^0+/, '')));
+    document.querySelectorAll('#mksizes button').forEach(b => b.classList.toggle('on', b.dataset.k === cur));
+    const rows = s.themes.filter(t => (!fit || t.combos[0].markers.length <= s.hi) && t.combos.some(match));
+    $('mknote').textContent = `${s.N} coasters, target ${s.lo}-${s.hi} markers · ${s.themes.filter(t => t.combos[0].markers.length <= s.hi).length} themes fit · best combos per theme`;
+    $('mklist').innerHTML = rows.map(t => {
+      const u = t.combos[0].markers.length, over = u - s.hi;
+      const cnt = t.fit == null ? '' : `<span class="bdg">${t.fit} combos fit · ${t.plus1} with +1 marker</span>`;
+      return `<h2>${esc(t.theme)} <span class="bdg ${over > 0 ? 'over' : 'ok'}">best ${u} markers${over > 0 ? ` · ${over} over` : ' · fits'}</span>${cnt}</h2>` +
+        t.combos.filter(c => (!fit || c.markers.length <= s.hi) && match(c)).map(c => `<div class="mkc">
+          <div class="mkm"><span class="mkid" title="click to copy">${c.id}</span><b>${c.markers.length} markers</b>${c.markers.map(mk).join('')}</div>
+          <div class="mkl">${c.lids.map(lid).join('')}</div></div>`).join('');
+    }).join('') || '<p class="mknote">No combo matches.</p>';
+  };
+  $('tMk').onclick = () => { setTab('markers'); mkRender(); };
+  mkRender();
+  try { if (localStorage.tab === 'markers') setTab('markers'); } catch(e) {}
+})();
+/*MK-JS-END*/
 </script>
 </body>
 </html>
